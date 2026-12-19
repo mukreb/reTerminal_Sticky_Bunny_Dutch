@@ -360,7 +360,7 @@ constexpr BookMessageAnswer kMessageAnswers[] = {
 constexpr const char *kCrystalAnswers[] = {
     "JA",
     "NEE",
-    "ONDUIDELIJK",
+    "ONZEKER",
 };
 
 }  // namespace

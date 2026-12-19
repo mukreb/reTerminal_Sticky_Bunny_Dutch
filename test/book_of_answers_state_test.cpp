@@ -103,6 +103,6 @@ int main()
     assert(book_crystal_answer_count() == 3U);
     assert(std::strcmp(book_crystal_answer(0U), "JA") == 0);
     assert(std::strcmp(book_crystal_answer(1U), "NEE") == 0);
-    assert(std::strcmp(book_crystal_answer(2U), "ONDUIDELIJK") == 0);
+    assert(std::strcmp(book_crystal_answer(2U), "ONZEKER") == 0);
     return 0;
 }
