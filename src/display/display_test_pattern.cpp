@@ -8,7 +8,7 @@ constexpr int kOuterMargin = 12;
 constexpr int kMarkerSize = 72;
 constexpr int kLabelScale = 3;
 constexpr int kTitleScale = 6;
-constexpr char kTitle[] = "STICKY DISPLAY OK";
+constexpr char kTitle[] = "STICKY SCHERM OK";
 
 // Returns the pixel width of text rendered by the compact 5x7 font.
 // 计算5x7点阵字体放大后的文字宽度，供居中布局使用。

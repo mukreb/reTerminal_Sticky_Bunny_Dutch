@@ -158,13 +158,13 @@ LauncherLabel app_label(StickyAppId app)
 {
     switch (app) {
     case StickyAppId::DesktopPet:
-        return {"Pet", nullptr};
+        return {"Huisdier", nullptr};
     case StickyAppId::Pomodoro:
-        return {"Pomodoro", "Time"};
+        return {"Pomodoro", "Timer"};
     case StickyAppId::StatusBoard:
-        return {"Status", "Board"};
+        return {"Status", "Bord"};
     case StickyAppId::BookOfAnswers:
-        return {"Answers of", "book"};
+        return {"Antwoord", "book"};
     }
     return {"App", nullptr};
 }
@@ -353,7 +353,7 @@ void app_page_render_launcher(Canvas &canvas, StickyAppId current_app)
     draw_centered_text(canvas,
                        canvas.width() / 2,
                        title_y,
-                       "CHOOSE AN APP",
+                       "KIES EEN APP",
                        4);
     constexpr int title_sparkle_offset = 190;
     draw_title_sparkle(canvas,

@@ -278,11 +278,11 @@ int main()
     assert(std::strcmp(
                pet_idle_message(PetIdleAction::Stretch,
                                 PetLifeStage::Child),
-               "LOOK HOW TALL I AM!") == 0);
+               "KIJK HOE GROOT IK BEN!") == 0);
     assert(std::strcmp(
                pet_idle_message(PetIdleAction::Stretch,
                                 PetLifeStage::Adult),
-               "ALL GROWN AND READY FOR TODAY!") == 0);
+               "GROOT EN KLAAR VOOR VANDAAG!") == 0);
 
     PetAnimationQueue queue;
     queue.reset();

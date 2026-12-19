@@ -140,7 +140,7 @@ int main()
 
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Idle, DesktopPetIdleFrame::Normal,
-        "LET'S SPEND TODAY TOGETHER.");
+        "LAAT ONS SAMEN DE DAG DOEN.");
     assert(!desktop_pet_state_has_name(state));
     assert(desktop_pet_page_action_at(false, 120, 35) ==
            DesktopPetAction::OpenNameEditor);
@@ -193,7 +193,7 @@ int main()
 
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Idle, DesktopPetIdleFrame::Normal,
-        "LET'S SPEND TODAY TOGETHER.");
+        "LAAT ONS SAMEN DE DAG DOEN.");
     assert(canvas.rotation() == CanvasRotation::Deg90CounterClockwise);
     assert(black_pixel_count(buffer) > 18000U);
     assert(desktop_pet_page_action_at(false, 80, 680) ==
@@ -221,23 +221,23 @@ int main()
     state.pet.needs.energy = 9U;
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Idle, DesktopPetIdleFrame::Normal,
-        "I'M LOW ON ENERGY. MAY I REST?");
+        "IK BEN MOE. MAG IK RUSTEN?");
     const std::vector<uint8_t> low_energy_idle_frame = buffer;
     write_preview(buffer, "/tmp/desktop_pet_hatchling_energy_low.ppm");
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Pet, DesktopPetIdleFrame::Normal,
-        "THAT FEELS SO NICE!");
+        "DAT VOELT ZO FIJN!");
     assert(buffer != low_energy_idle_frame);
 
     state.pet.needs.energy = 0U;
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Idle, DesktopPetIdleFrame::Normal,
-        "TAP ME TO TUCK ME IN.");
+        "TIK OP MIJ OM ME IN TE STOPPEN.");
     write_preview(buffer, "/tmp/desktop_pet_hatchling_energy_zero.ppm");
     const std::vector<uint8_t> depleted_frame = buffer;
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Play, DesktopPetIdleFrame::Stretch,
-        "TAP ME TO TUCK ME IN.");
+        "TIK OP MIJ OM ME IN TE STOPPEN.");
     assert(buffer == depleted_frame);
     state.pet.needs.energy = 80U;
 
@@ -257,68 +257,68 @@ int main()
 
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Feed, DesktopPetIdleFrame::Normal,
-        "YUM! THAT WAS DELICIOUS!");
+        "LEKKER! HEERLIJK WAS DAT!");
     write_preview(buffer, "/tmp/desktop_pet_feed.ppm");
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Pet, DesktopPetIdleFrame::Normal,
-        "THAT FEELS SO NICE!");
+        "DAT VOELT ZO FIJN!");
     write_preview(buffer, "/tmp/desktop_pet_pet.ppm");
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Play, DesktopPetIdleFrame::Normal,
-        "LET'S CHASE IT!");
+        "KOM, ACHTERNA!");
     write_preview(buffer, "/tmp/desktop_pet_play.ppm");
 
     state.pet.needs.food = 20U;
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Idle, DesktopPetIdleFrame::Hungry,
-        "CARROT. NOW. PLEASE.");
+        "WORTEL. NU. ALSTUBLIEFT.");
     write_preview(buffer, "/tmp/desktop_pet_hungry.ppm");
 
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Idle, DesktopPetIdleFrame::Blink,
-        "JUST A HAPPY LITTLE BLINK.");
+        "EEN VROLIJK KNIPOOGJE.");
     write_preview(buffer, "/tmp/desktop_pet_idle_blink.ppm");
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Idle, DesktopPetIdleFrame::EarTwitch,
-        "DID YOU HEAR THAT?");
+        "HOORDE JE DAT?");
     write_preview(buffer, "/tmp/desktop_pet_idle_ear.ppm");
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Idle, DesktopPetIdleFrame::LookAround,
-        "WHAT'S OVER THERE?");
+        "WAT IS DAAR?");
     write_preview(buffer, "/tmp/desktop_pet_idle_look.ppm");
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Idle, DesktopPetIdleFrame::Stretch,
-        "BIG STRETCH!");
+        "LEKKER REKKEN!");
     write_preview(buffer, "/tmp/desktop_pet_idle_stretch.ppm");
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Idle, DesktopPetIdleFrame::Tired,
-        "RESTING MY EYES A MOMENT.");
+        "EVEN MIJN OOGJES RUSTEN.");
     write_preview(buffer, "/tmp/desktop_pet_idle_tired.ppm");
 
     state.pet.stage = PetLifeStage::Child;
     state.pet.growth = kDesktopPetHatchlingGrowthLimit;
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Idle, DesktopPetIdleFrame::Normal,
-        "I'M READY FOR AN ADVENTURE.");
+        "IK BEN KLAAR VOOR AVONTUUR.");
     assert(black_pixel_count(buffer) > 18000U);
     write_preview(buffer, "/tmp/desktop_pet_child_home.ppm");
     state.pet.needs.energy = 0U;
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Idle, DesktopPetIdleFrame::Normal,
-        "TAP ME TO TUCK ME IN.");
+        "TIK OP MIJ OM ME IN TE STOPPEN.");
     write_preview(buffer, "/tmp/desktop_pet_child_energy_zero.ppm");
     state.pet.needs.energy = 80U;
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Feed, DesktopPetIdleFrame::Normal,
-        "ENERGY FOR ADVENTURES!");
+        "ENERGIE VOOR AVONTUREN!");
     write_preview(buffer, "/tmp/desktop_pet_child_feed.ppm");
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Pet, DesktopPetIdleFrame::Normal,
-        "MY FUR GREW EXTRA SOFT!");
+        "MIJN VACHT IS EXTRA ZACHT!");
     write_preview(buffer, "/tmp/desktop_pet_child_pet.ppm");
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Play, DesktopPetIdleFrame::Normal,
-        "CATCH ME IF YOU CAN!");
+        "VANG ME ALS JE KAN!");
     write_preview(buffer, "/tmp/desktop_pet_child_play.ppm");
 
     desktop_pet_page_render_evolution(
@@ -347,18 +347,18 @@ int main()
     state.pet.branch = PetPersonalityBranch::Foodie;
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Idle, DesktopPetIdleFrame::Normal,
-        "I PACKED A SNACK FOR US.");
+        "IK HEB EEN HAPJE MEEGENOMEN.");
     assert(black_pixel_count(buffer) > 18000U);
     write_preview(buffer, "/tmp/desktop_pet_youth_foodie.ppm");
     state.pet.branch = PetPersonalityBranch::Affectionate;
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Pet, DesktopPetIdleFrame::Normal,
-        "I'M ALWAYS CLOSE BY.");
+        "IK BEN ALTIJD DICHTBIJ.");
     write_preview(buffer, "/tmp/desktop_pet_youth_affectionate.ppm");
     state.pet.branch = PetPersonalityBranch::Active;
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Play, DesktopPetIdleFrame::Normal,
-        "LET'S RACE TOGETHER!");
+        "LAAT ONS SAMEN RACEN!");
     write_preview(buffer, "/tmp/desktop_pet_youth_active.ppm");
     desktop_pet_page_render_evolution(
         canvas, state, DesktopPetEvolutionFrame::Revealed);
@@ -369,23 +369,23 @@ int main()
     state.pet.branch = PetPersonalityBranch::Foodie;
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Idle, DesktopPetIdleFrame::Normal,
-        "I PERFECTED A RECIPE FOR US.");
+        "MIJN RECEPT IS NU PERFECT.");
     assert(black_pixel_count(buffer) > 18000U);
     write_preview(buffer, "/tmp/desktop_pet_adult_foodie.ppm");
     state.pet.branch = PetPersonalityBranch::Affectionate;
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Pet, DesktopPetIdleFrame::Normal,
-        "WE GREW UP SIDE BY SIDE.");
+        "WE GROEIDEN SAMEN OP.");
     write_preview(buffer, "/tmp/desktop_pet_adult_affectionate.ppm");
     state.pet.branch = PetPersonalityBranch::Active;
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Play, DesktopPetIdleFrame::Normal,
-        "I MAPPED A NEW TRAIL FOR US.");
+        "IK TEKENDE EEN NIEUW PAD.");
     write_preview(buffer, "/tmp/desktop_pet_adult_active.ppm");
     state.pet.needs.energy = 0U;
     desktop_pet_page_render_home(
         canvas, state, DesktopPetPose::Idle, DesktopPetIdleFrame::Normal,
-        "TAP ME TO TUCK ME IN.");
+        "TIK OP MIJ OM ME IN TE STOPPEN.");
     write_preview(buffer, "/tmp/desktop_pet_adult_energy_zero.ppm");
     state.pet.needs.energy = 80U;
     desktop_pet_page_render_evolution(

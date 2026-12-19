@@ -11,14 +11,14 @@ DesktopPetDailyGreeting desktop_pet_daily_greeting(
     const uint32_t absence_days = current_day_key - previous_day_key;
     if (absence_days == 1U) {
         return {true, absence_days,
-                "GOOD MORNING! I'M GLAD YOU'RE HERE."};
+                "GOEDEMORGEN! FIJN DAT JE ER BENT."};
     }
     if (absence_days <= 3U) {
         return {true, absence_days,
-                "WELCOME BACK! I SAVED YOUR SPOT."};
+                "WELKOM TERUG! JOUW PLEK IS VRIJ."};
     }
     return {true, absence_days,
-            "YOU'RE BACK! LET'S TAKE TODAY GENTLY."};
+            "JE BENT TERUG! LAAT ONS RUSTIG DOEN."};
 }
 
 uint16_t desktop_pet_daily_milestone(uint16_t care_streak)

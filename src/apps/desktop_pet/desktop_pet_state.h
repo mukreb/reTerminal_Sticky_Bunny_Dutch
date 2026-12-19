@@ -113,7 +113,7 @@ struct DesktopPetActionResult {
     uint16_t growth_delta = 0U;
     uint8_t love_delta = 0U;
     DesktopPetPose pose = DesktopPetPose::Idle;
-    const char *message = "LET'S SPEND TODAY TOGETHER.";
+    const char *message = "LAAT ONS SAMEN DE DAG DOEN.";
     DesktopPetPerformance performance = DesktopPetPerformance::None;
     bool care_day_started = false;
     uint16_t care_streak = 0U;

@@ -67,7 +67,7 @@ constexpr int64_t kSleepFrameHoldUs = 60000000LL;
 constexpr uint32_t kSleepMinutesPerFrame = 1U;
 constexpr int64_t kOutingAwaySceneHoldUs = 300000000LL;
 #endif
-constexpr char kHomeMessage[] = "LET'S SPEND TODAY TOGETHER.";
+constexpr char kHomeMessage[] = "LAAT ONS SAMEN DE DAG DOEN.";
 
 Canvas *s_canvas = nullptr;
 TaskHandle_t s_app_task = nullptr;
@@ -163,25 +163,25 @@ const char *select_youth_home_message(uint32_t value)
     switch (s_state.pet.branch) {
     case PetPersonalityBranch::Foodie: {
         constexpr const char *kLines[] = {
-            "I PACKED A SNACK FOR US.",
-            "I CAN SMELL A CARROT NEARBY.",
-            "SHALL WE TRY A NEW TREAT?",
+            "IK HEB EEN HAPJE MEEGENOMEN.",
+            "IK RUIK HIER EEN WORTEL.",
+            "ZULLEN WE IETS NIEUWS PROBEREN?",
         };
         return kLines[value % 3U];
     }
     case PetPersonalityBranch::Affectionate: {
         constexpr const char *kLines[] = {
-            "I'M ALWAYS CLOSE BY.",
-            "THIS FEELS LIKE HOME.",
-            "I SAVED YOU A WARM HUG.",
+            "IK BEN ALTIJD DICHTBIJ.",
+            "HIER VOEL IK ME THUIS.",
+            "IK BEWAARDE EEN WARME KNUFFEL.",
         };
         return kLines[value % 3U];
     }
     case PetPersonalityBranch::Active: {
         constexpr const char *kLines[] = {
-            "LET'S RACE TOGETHER!",
-            "A NEW ADVENTURE AWAITS!",
-            "I'M READY TO MOVE!",
+            "LAAT ONS SAMEN RACEN!",
+            "EEN NIEUW AVONTUUR WACHT!",
+            "IK BEN KLAAR OM TE RENNEN!",
         };
         return kLines[value % 3U];
     }
@@ -198,25 +198,25 @@ const char *select_adult_home_message(uint32_t value)
     switch (s_state.pet.branch) {
     case PetPersonalityBranch::Foodie: {
         constexpr const char *kLines[] = {
-            "I PERFECTED A RECIPE FOR US.",
-            "GOOD FOOD MAKES A WARM HOME.",
-            "I SAVED THE CRUNCHIEST CARROT.",
+            "MIJN RECEPT IS NU PERFECT.",
+            "LEKKER ETEN MAAKT THUIS WARM.",
+            "DE KNAPPERIGSTE WORTEL IS VOOR JOU.",
         };
         return kLines[value % 3U];
     }
     case PetPersonalityBranch::Affectionate: {
         constexpr const char *kLines[] = {
-            "WE GREW UP SIDE BY SIDE.",
-            "MY HEART IS ALWAYS WITH YOU.",
-            "THERE'S ALWAYS ROOM FOR A HUG.",
+            "WE GROEIDEN SAMEN OP.",
+            "MIJN HART IS ALTIJD BIJ JOU.",
+            "ER IS ALTIJD RUIMTE VOOR EEN KNUFFEL.",
         };
         return kLines[value % 3U];
     }
     case PetPersonalityBranch::Active: {
         constexpr const char *kLines[] = {
-            "I MAPPED A NEW TRAIL FOR US.",
-            "BIG ADVENTURES START AT HOME.",
-            "MY BACKPACK IS ALWAYS READY.",
+            "IK TEKENDE EEN NIEUW PAD.",
+            "GROTE AVONTUREN BEGINNEN THUIS.",
+            "MIJN RUGZAK STAAT KLAAR.",
         };
         return kLines[value % 3U];
     }
@@ -229,25 +229,25 @@ const char *select_adult_home_message(uint32_t value)
 const char *select_home_message()
 {
     if (desktop_pet_state_requires_sleep(s_state)) {
-        return "TAP ME TO TUCK ME IN.";
+        return "TIK OP MIJ OM ME IN TE STOPPEN.";
     }
     if (desktop_pet_state_is_low_energy(s_state)) {
-        return "I'M LOW ON ENERGY. MAY I REST?";
+        return "IK BEN MOE. MAG IK RUSTEN?";
     }
     if (s_state.pet.stage == PetLifeStage::Hatchling &&
         s_state.pet.growth >= kDesktopPetHatchlingGrowthLimit &&
         !s_state.pet.evolution_ready) {
-        return "CARE FOR ME TO HELP ME GROW.";
+        return "ZORG VOOR MIJ OM TE GROEIEN.";
     }
     if (s_state.pet.stage == PetLifeStage::Child &&
         s_state.pet.growth >= kDesktopPetChildGrowthLimit &&
         !s_state.pet.evolution_ready) {
-        return "CARE FOR ME TO FIND MY PATH.";
+        return "ZORG VOOR MIJ OM MIJN WEG TE VINDEN.";
     }
     if (s_state.pet.stage == PetLifeStage::Youth &&
         s_state.pet.growth >= kDesktopPetYouthGrowthLimit &&
         !s_state.pet.evolution_ready) {
-        return "CARE FOR ME TO HELP ME GROW UP.";
+        return "ZORG VOOR MIJ OM GROOT TE WORDEN.";
     }
     if (s_state.pet.stage == PetLifeStage::Adult) {
         const char *message = select_adult_home_message(
@@ -1221,14 +1221,14 @@ const char *outing_return_message()
 {
     switch (s_state.pet.branch) {
     case PetPersonalityBranch::Foodie:
-        return "I FOUND A SWEET-SMELLING BERRY!";
+        return "IK VOND EEN LEKKER RUIKENDE BES!";
     case PetPersonalityBranch::Affectionate:
-        return "I BROUGHT THIS LITTLE FLOWER FOR YOU!";
+        return "DIT BLOEMETJE IS VOOR JOU!";
     case PetPersonalityBranch::Active:
-        return "I HAVE A BRAND-NEW ADVENTURE TO TELL!";
+        return "IK HEB EEN NIEUW AVONTUUR!";
     case PetPersonalityBranch::Undecided:
     default:
-        return "I BROUGHT HOME A LITTLE TREASURE!";
+        return "IK BRENG EEN SCHATJE MEE!";
     }
 }
 
@@ -1615,7 +1615,7 @@ void handle_action(DesktopPetAction action)
          action == DesktopPetAction::Play)) {
         s_pose = DesktopPetPose::Idle;
         s_idle_frame = DesktopPetIdleFrame::Tired;
-        s_home_message = "TOO TIRED. TUCK ME IN FIRST.";
+        s_home_message = "TE MOE. STOP ME EERST IN.";
         s_message = s_home_message;
         render_current_page(true);
         return;
@@ -1634,7 +1634,7 @@ void handle_action(DesktopPetAction action)
 
     if (action == DesktopPetAction::Sleep &&
         s_state.pet.needs.energy >= 100U) {
-        s_home_message = "I'M ALREADY FULL OF ENERGY!";
+        s_home_message = "IK BEN AL VOL ENERGIE!";
         s_message = s_home_message;
         render_current_page(true);
         return;
@@ -2013,7 +2013,7 @@ void app_task(void *)
             desktop_pet_state_advance_day(s_state);
             s_day_deadline_us +=
                 static_cast<int64_t>(kDesktopPetTestDayLengthMs) * 1000LL;
-            s_message = "A NEW DAY TOGETHER!";
+            s_message = "EEN NIEUWE DAG SAMEN!";
             s_home_message = select_home_message();
             save_state("automatic_next_day");
             STICKY_LOGI(kTag,
