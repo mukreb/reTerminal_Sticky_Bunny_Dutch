@@ -96,7 +96,7 @@ void draw_page_badge(Canvas &canvas, uint8_t page_index)
 // 在重绘插画上方绘制兔子的开场对白。
 void draw_page_one_intro(Canvas &canvas)
 {
-    draw_centered(canvas, 280, 38, "HELLO, I'M STICKY!", 3);
+    draw_centered(canvas, 280, 38, "HOI, IK BEN STICKY!", 3);
 
     constexpr int kBubbleLeft = 96;
     constexpr int kBubbleRight = 414;
@@ -154,9 +154,9 @@ void draw_page_one_intro(Canvas &canvas)
     canvas.draw_line(247, kBubbleBottom, 264, 242, GrayLevel::Black);
     canvas.draw_line(264, 242, 275, kBubbleBottom, GrayLevel::Black);
 
-    draw_centered(canvas, 255, 118, "LET'S GROW TOGETHER!", 2);
-    draw_centered(canvas, 255, 154, "I'LL SHOW YOU", 2);
-    draw_centered(canvas, 255, 180, "HOW TO USE STICKY.", 2);
+    draw_centered(canvas, 255, 118, "LATEN WE SAMEN GROEIEN!", 2);
+    draw_centered(canvas, 255, 154, "IK LAAT JE ZIEN", 2);
+    draw_centered(canvas, 255, 180, "HOE STICKY WERKT.", 2);
 }
 
 // Replaces page-two image text with crisp firmware-rendered labels.
@@ -164,7 +164,7 @@ void draw_page_one_intro(Canvas &canvas)
 void draw_page_two_copy(Canvas &canvas)
 {
     canvas.fill_rect(82, 25, 356, 45, GrayLevel::White);
-    draw_centered(canvas, 276, 36, "CARE FOR YOUR PET", 3);
+    draw_centered(canvas, 276, 36, "ZORG VOOR JE DIER", 3);
 
     canvas.fill_rect(84, 80, 320, 65, GrayLevel::White);
     canvas.fill_rect(100, 83, 288, 2, GrayLevel::Black);
@@ -184,67 +184,67 @@ void draw_page_two_copy(Canvas &canvas)
     canvas.draw_line(229, 123, 240, 138, GrayLevel::Black);
     canvas.draw_line(240, 140, 252, 123, GrayLevel::Black);
     canvas.draw_line(240, 138, 251, 123, GrayLevel::Black);
-    draw_centered(canvas, 240, 88, "KNOW WHAT EACH VALUE", 2);
-    draw_centered(canvas, 240, 105, "MEANS", 2);
+    draw_centered(canvas, 240, 88, "WAT BETEKENT", 2);
+    draw_centered(canvas, 240, 105, "ELKE WAARDE", 2);
 
     canvas.fill_rect(58, 156, 206, 52, GrayLevel::White);
-    canvas.draw_text(66, 163, "GROWTH", 3);
-    canvas.draw_text(66, 191, "UNLOCKS NEW LIFE STAGES", 1);
+    canvas.draw_text(66, 163, "GROEI", 3);
+    canvas.draw_text(66, 191, "OPENT NIEUWE LEEFTIJDEN", 1);
 
     canvas.fill_rect(54, 358, 76, 33, GrayLevel::White);
     canvas.fill_rect(15, 391, 160, 23, GrayLevel::White);
     canvas.fill_rect(126, 369, 60, 32, GrayLevel::White);
-    canvas.draw_text(59, 365, "LOVE", 3);
-    canvas.draw_text(59, 402, "DEEPENS YOUR BOND", 1);
+    canvas.draw_text(59, 365, "LIEFDE", 3);
+    canvas.draw_text(59, 402, "VERSTERKT JULLIE BAND", 1);
     pixel_asset_draw(canvas, 138, 373, onboarding_love_arrow_asset());
 
     canvas.fill_rect(52, 566, 184, 48, GrayLevel::White);
-    canvas.draw_text(58, 566, "FULLNESS", 3);
-    canvas.draw_text(58, 595, "SHOWS WHEN TO FEED", 1);
+    canvas.draw_text(58, 566, "VOL BUIKJE", 3);
+    canvas.draw_text(58, 595, "ZEGT WANNEER ETEN", 1);
 
     canvas.fill_rect(278, 640, 188, 64, GrayLevel::White);
-    canvas.draw_text(324, 655, "ENERGY", 3);
-    canvas.draw_text(281, 685, "REQUIRED FOR INTERACTIONS", 1);
+    canvas.draw_text(324, 655, "ENERGIE", 3);
+    canvas.draw_text(281, 685, "NODIG OM TE SPELEN", 1);
 }
 
 // Draws page-three growth guidance around the three illustrated outcomes.
 // 在三组成长结果插画周围绘制第三页的说明文字。
 void draw_page_three_copy(Canvas &canvas)
 {
-    draw_centered(canvas, 278, 36, "YOUR CARE SHAPES ITS GROWTH", 2);
+    draw_centered(canvas, 278, 36, "JOUW ZORG MAAKT HET GROTER", 2);
     draw_centered(canvas,
                   240,
                   74,
-                  "DAILY CHOICES BUILD ITS PERSONALITY",
+                  "ELKE DAG BOUWT HET KARAKTER",
                   1);
 
-    draw_centered(canvas, 126, 282, "FEED OFTEN", 2);
-    draw_centered(canvas, 348, 282, "FOODIE", 2);
-    draw_centered(canvas, 126, 492, "PET OFTEN", 2);
-    draw_centered(canvas, 348, 492, "AFFECTIONATE", 2);
-    draw_centered(canvas, 126, 682, "PLAY OFTEN", 2);
-    draw_centered(canvas, 348, 682, "ACTIVE", 2);
+    draw_centered(canvas, 126, 282, "VEEL VOEREN", 2);
+    draw_centered(canvas, 348, 282, "SNOEPER", 2);
+    draw_centered(canvas, 126, 492, "VEEL KNUFFELEN", 2);
+    draw_centered(canvas, 348, 492, "KNUFFELBEER", 2);
+    draw_centered(canvas, 126, 682, "VEEL SPELEN", 2);
+    draw_centered(canvas, 348, 682, "ACTIEF", 2);
 }
 
 // Draws the app names under the four redrawn launcher illustrations.
 // 在四个重绘的启动器插画下方绘制应用名称。
 void draw_page_four_copy(Canvas &canvas)
 {
-    draw_centered(canvas, 278, 38, "CHOOSE AN APP", 3);
-    draw_centered(canvas, 240, 86, "FOUR WAYS TO USE STICKY", 1);
+    draw_centered(canvas, 278, 38, "KIES EEN APP", 3);
+    draw_centered(canvas, 240, 86, "VIER MANIEREN OM STICKY TE GEBRUIKEN", 1);
 
-    draw_centered(canvas, 128, 365, "Pet", 2);
-    draw_centered(canvas, 128, 387, "YOUR LITTLE ONE IS HERE", 1);
-    draw_centered(canvas, 352, 365, "Pomodoro Time", 2);
-    draw_centered(canvas, 352, 387, "IT'S TIME TO FOCUS", 1);
+    draw_centered(canvas, 128, 365, "Huisdier", 2);
+    draw_centered(canvas, 128, 387, "JE KLEINE VRIEND IS HIER", 1);
+    draw_centered(canvas, 352, 365, "Pomodoro Timer", 2);
+    draw_centered(canvas, 352, 387, "TIJD OM TE FOCUSSEN", 1);
 
-    draw_centered(canvas, 128, 610, "Status Board", 2);
-    draw_centered(canvas, 128, 633, "SHOW YOUR STATUS", 1);
-    draw_centered(canvas, 352, 610, "Answers of book", 2);
+    draw_centered(canvas, 128, 610, "Statusbord", 2);
+    draw_centered(canvas, 128, 633, "LAAT ZIEN HOE HET GAAT", 1);
+    draw_centered(canvas, 352, 610, "Antwoordboek", 2);
     draw_centered(canvas,
                   352,
                   633,
-                  "ASK WITHIN, THE BOOK ANSWERS",
+                  "VRAAG STIL, HET BOEK ANTWOORDT",
                   1);
 }
 
@@ -252,47 +252,47 @@ void draw_page_four_copy(Canvas &canvas)
 // 为重绘的启动器手势与实体按键动作添加说明。
 void draw_page_five_copy(Canvas &canvas)
 {
-    draw_centered(canvas, 278, 36, "FIND YOUR APPS", 3);
+    draw_centered(canvas, 278, 36, "VIND JE APPS", 3);
     draw_centered(canvas,
                   240,
                   82,
-                  "OPEN, CLOSE, RETURN HOME, OR SLEEP",
+                  "OPEN, SLUIT, THUIS OF SLAAP",
                   1);
 
-    draw_centered(canvas, 258, 145, "SWIPE DOWN", 2);
-    draw_centered(canvas, 258, 164, "TO CLOSE", 2);
+    draw_centered(canvas, 258, 145, "VEEG OMLAAG", 2);
+    draw_centered(canvas, 258, 164, "OM TE SLUITEN", 2);
 
-    draw_centered(canvas, 396, 276, "AI KEY", 2);
-    draw_centered(canvas, 396, 298, "TAP: OPEN", 1);
-    draw_centered(canvas, 396, 313, "DOUBLE TAP: PET", 1);
+    draw_centered(canvas, 396, 276, "AI-TOETS", 2);
+    draw_centered(canvas, 396, 298, "TIK: OPEN", 1);
+    draw_centered(canvas, 396, 313, "DUBBEL: DIER", 1);
 
-    draw_centered(canvas, 390, 448, "HOLD BOTH", 2);
-    draw_centered(canvas, 390, 470, "SIDE KEYS", 1);
-    draw_centered(canvas, 390, 485, "TO SLEEP", 1);
+    draw_centered(canvas, 390, 448, "HOUD BEIDE", 2);
+    draw_centered(canvas, 390, 470, "ZIJTOETSEN", 1);
+    draw_centered(canvas, 390, 485, "VOOR SLAAP", 1);
 
-    draw_centered(canvas, 143, 478, "TAP AN APP", 1);
-    draw_centered(canvas, 143, 491, "TO LAUNCH", 1);
+    draw_centered(canvas, 143, 478, "TIK OP EEN APP", 1);
+    draw_centered(canvas, 143, 491, "OM TE STARTEN", 1);
 
-    draw_centered(canvas, 258, 578, "SWIPE UP", 2);
-    draw_centered(canvas, 258, 597, "TO OPEN", 2);
+    draw_centered(canvas, 258, 578, "VEEG OMHOOG", 2);
+    draw_centered(canvas, 258, 597, "OM TE OPENEN", 2);
 }
 
 // Labels the rotation and shake gestures shown on the final tutorial page.
 // 为教程最后一页的旋转与摇晃手势添加说明。
 void draw_page_six_copy(Canvas &canvas)
 {
-    draw_centered(canvas, 278, 36, "TURN TO CHOOSE", 3);
+    draw_centered(canvas, 278, 36, "DRAAI OM TE KIEZEN", 3);
     draw_centered(canvas,
                   240,
                   82,
-                  "OPEN THE LAUNCHER, THEN MOVE STICKY",
+                  "OPEN DE LAUNCHER, DRAAI DAN STICKY",
                   1);
-    draw_centered(canvas, 240, 256, "LANDSCAPE -> PORTRAIT", 2);
-    draw_centered(canvas, 240, 278, "OPENS POMODORO TIME", 1);
-    draw_centered(canvas, 240, 446, "PORTRAIT -> LANDSCAPE", 2);
-    draw_centered(canvas, 240, 468, "OPENS STATUS BOARD", 1);
-    draw_centered(canvas, 240, 650, "SHAKE STICKY", 2);
-    draw_centered(canvas, 240, 672, "OPENS ANSWERS OF BOOK", 1);
+    draw_centered(canvas, 240, 256, "LIGGEND -> STAAND", 2);
+    draw_centered(canvas, 240, 278, "OPENT POMODORO TIMER", 1);
+    draw_centered(canvas, 240, 446, "STAAND -> LIGGEND", 2);
+    draw_centered(canvas, 240, 468, "OPENT STATUSBORD", 1);
+    draw_centered(canvas, 240, 650, "SCHUD STICKY", 2);
+    draw_centered(canvas, 240, 672, "OPENT ANTWOORDBOEK", 1);
 }
 
 // Rebuilds one consistent footer panel and reconnects it to the page frame.
@@ -344,7 +344,7 @@ void draw_navigation_footer(Canvas &canvas, uint8_t page_index)
         canvas.draw_line(24, 739, 36, 751, GrayLevel::Black);
         canvas.draw_line(25, 738, 37, 726, GrayLevel::Black);
         canvas.draw_line(25, 739, 37, 751, GrayLevel::Black);
-        draw_centered(canvas, 80, 726, "BACK", 3);
+        draw_centered(canvas, 80, 726, "TERUG", 3);
     }
 
     char page_label[12] = {};
@@ -359,7 +359,7 @@ void draw_navigation_footer(Canvas &canvas, uint8_t page_index)
     draw_centered(canvas,
                   390,
                   726,
-                  final_page ? "START" : "NEXT",
+                  final_page ? "START" : "VERDER",
                   3);
     if (!final_page) {
         canvas.draw_line(445, 726, 457, 738, GrayLevel::Black);
@@ -368,7 +368,7 @@ void draw_navigation_footer(Canvas &canvas, uint8_t page_index)
         canvas.draw_line(458, 739, 446, 751, GrayLevel::Black);
     }
 
-    constexpr const char *kSkipLabel = "SKIP TUTORIAL";
+    constexpr const char *kSkipLabel = "OVERSLAAN";
     const int skip_width = text_width(kSkipLabel, 2);
     const int skip_x = 240 - skip_width / 2;
     canvas.draw_text(skip_x, 766, kSkipLabel, 2);

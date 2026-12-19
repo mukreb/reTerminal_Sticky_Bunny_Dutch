@@ -211,9 +211,9 @@ void draw_tutorial_entry(Canvas &canvas)
         center_x,
         174,
         desktop_pet_asset(DesktopPetAssetId::GuideBook));
-    canvas.draw_text(center_x - text_width("MANUAL", 2) / 2,
+    canvas.draw_text(center_x - text_width("GIDS", 2) / 2,
                      207,
-                     "MANUAL",
+                     "GIDS",
                      2);
 }
 
@@ -1088,7 +1088,7 @@ void draw_pet_status_header(Canvas &canvas,
 
     char growth_label[24] = {};
     const uint16_t growth_limit = desktop_pet_state_growth_limit(state);
-    std::snprintf(growth_label, sizeof(growth_label), "GROWTH %u / %u",
+    std::snprintf(growth_label, sizeof(growth_label), "GROEI %u / %u",
                   static_cast<unsigned>(state.pet.growth),
                   static_cast<unsigned>(growth_limit));
     canvas.draw_text(24, 72, growth_label, 2);
@@ -1097,16 +1097,16 @@ void draw_pet_status_header(Canvas &canvas,
     pixel_asset_draw(canvas, 310, 49,
                      desktop_pet_asset(DesktopPetAssetId::LoveIcon));
     char love_label[16] = {};
-    std::snprintf(love_label, sizeof(love_label), "LOVE %u",
+    std::snprintf(love_label, sizeof(love_label), "LIEF %u",
                   static_cast<unsigned>(state.pet.bond));
     canvas.draw_text(380, 58, love_label, 2);
 
     char food_label[20] = {};
-    std::snprintf(food_label, sizeof(food_label), "FULLNESS %u",
+    std::snprintf(food_label, sizeof(food_label), "BUIKJE %u",
                   static_cast<unsigned>(state.pet.needs.food));
     canvas.draw_text(24, 118, food_label, 2);
     char energy_label[16] = {};
-    std::snprintf(energy_label, sizeof(energy_label), "ENERGY %u",
+    std::snprintf(energy_label, sizeof(energy_label), "ENERGIE %u",
                   static_cast<unsigned>(state.pet.needs.energy));
     if (energy_button) {
         draw_underlined_in_rect(canvas, kEnergyRestRect,
@@ -1125,13 +1125,13 @@ void draw_pet_day_label(Canvas &canvas, const DesktopPetState &state)
         pet_rtc_time_from_epoch(state.pet.last_rtc_epoch_seconds,
                                 calendar)) {
         std::snprintf(day_label, sizeof(day_label),
-                      "DAY %u  %04u-%02u-%02u",
+                      "DAG %u  %04u-%02u-%02u",
                       static_cast<unsigned>(state.pet.day),
                       static_cast<unsigned>(calendar.year),
                       static_cast<unsigned>(calendar.month),
                       static_cast<unsigned>(calendar.day));
     } else {
-        std::snprintf(day_label, sizeof(day_label), "DAY %u",
+        std::snprintf(day_label, sizeof(day_label), "DAG %u",
                       static_cast<unsigned>(state.pet.day));
     }
     draw_centered(canvas, 775, day_label, 2);
@@ -1144,16 +1144,16 @@ void draw_home_action_bar(Canvas &canvas)
         canvas.draw_line(160, y, 160, y + 3, GrayLevel::Black);
         canvas.draw_line(320, y, 320, y + 3, GrayLevel::Black);
     }
-    draw_action(canvas, 80, DesktopPetAssetId::FeedIcon, "FEED");
-    draw_action(canvas, 240, DesktopPetAssetId::TalkIcon, "TALK");
-    draw_action(canvas, 400, DesktopPetAssetId::PlayIcon, "PLAY");
+    draw_action(canvas, 80, DesktopPetAssetId::FeedIcon, "ETEN");
+    draw_action(canvas, 240, DesktopPetAssetId::TalkIcon, "PRAAT");
+    draw_action(canvas, 400, DesktopPetAssetId::PlayIcon, "SPEEL");
 }
 
 void draw_outing_action_bar(Canvas &canvas)
 {
     canvas.fill_rect(14, 599, 452, 3, GrayLevel::Black);
     draw_action(canvas, 240, DesktopPetAssetId::TalkIcon,
-                "CALL HER HOME");
+                "ROEP HAAR TERUG");
 }
 
 }  // namespace
@@ -1167,12 +1167,12 @@ void desktop_pet_page_render_egg(Canvas &canvas,
 
     const bool opened = frame == DesktopPetHatchFrame::Opened;
     draw_centered(canvas, 58,
-                  opened ? "WELCOME, LITTLE ONE!"
-                         : "A NEW FRIEND IS HERE",
+                  opened ? "WELKOM, KLEINTJE!"
+                         : "EEN NIEUWE VRIEND",
                   3);
     draw_centered(canvas, 105,
-                  opened ? "OUR DAYS TOGETHER BEGIN NOW"
-                         : "SOMETHING WARM IS WAITING INSIDE",
+                  opened ? "ONZE DAGEN SAMEN BEGINNEN"
+                         : "IETS WARMS WACHT BINNENIN",
                   2);
 #if STICKY_DESKTOP_PET_TEST_MODE
     canvas.draw_rect(411, 18, 53, 35, GrayLevel::Black);
@@ -1204,17 +1204,17 @@ void desktop_pet_page_render_egg(Canvas &canvas,
     draw_sparkle(canvas, 403, 335, 8);
     draw_sparkle(canvas, 94, 452, 6);
 
-    const char *status = "TAP THE EGG GENTLY";
-    const char *hint = "THREE TAPS TO WELCOME IT";
+    const char *status = "TIK ZACHT OP HET EI";
+    const char *hint = "3 KEER TIKKEN VOOR WELKOM";
     if (opened) {
-        status = "HELLO, LITTLE ONE!";
-        hint = "YOUR FIRST DAY STARTS NOW";
+        status = "HALLO, KLEINTJE!";
+        hint = "JE EERSTE DAG BEGINT NU";
     } else if (state.hatch_taps >= 2U) {
-        status = "TWO LITTLE EARS!";
-        hint = "ONE MORE GENTLE TAP";
+        status = "TWEE KLEINE OORTJES!";
+        hint = "NOG EEN ZACHTE TIK";
     } else if (state.hatch_taps >= 1U) {
-        status = "A TINY CRACK APPEARED!";
-        hint = "IT CAN HEAR YOU NOW";
+        status = "ER KOMT EEN SCHEURTJE!";
+        hint = "HET HOORT JE NU";
     }
 
     canvas.draw_rect(40, 575, 400, 122, GrayLevel::Black);
@@ -1222,8 +1222,8 @@ void desktop_pet_page_render_egg(Canvas &canvas,
     draw_centered(canvas, 608, status, 3);
     draw_centered(canvas, 657, hint, 2);
     draw_centered(canvas, 738,
-                  opened ? "HATCHLING  GROWTH 10  LOVE 18"
-                         : "BE GENTLE. A FRIEND IS GROWING.",
+                  opened ? "BABY  GROEI 10  LIEFDE 18"
+                         : "WEES ZACHT. EEN VRIEND GROEIT.",
                   2);
     // Show the guide entry only while the egg page accepts normal input.
     // 仅在蛋页面可以正常交互时显示教程入口。
@@ -1294,10 +1294,10 @@ void desktop_pet_page_render_sleep(Canvas &canvas,
                            ? state.name
                            : desktop_pet_state_stage_label(state);
     draw_centered(canvas, 30, name, 3);
-    draw_centered(canvas, 72, "SLEEPING PEACEFULLY", 3);
+    draw_centered(canvas, 72, "SLAAPT RUSTIG", 3);
 
     char energy_label[24] = {};
-    std::snprintf(energy_label, sizeof(energy_label), "ENERGY %u / 100",
+    std::snprintf(energy_label, sizeof(energy_label), "ENERGIE %u / 100",
                   static_cast<unsigned>(state.pet.needs.energy));
     draw_centered(canvas, 119, energy_label, 2);
     canvas.draw_rect(40, 155, 400, 18, GrayLevel::Black);
@@ -1315,9 +1315,9 @@ void desktop_pet_page_render_sleep(Canvas &canvas,
 
     canvas.fill_rect(35, 594, 410, 76, GrayLevel::Black);
     draw_centered_in_rect(canvas, {35, 594, 410, 76},
-                          "WAKE UP", 3, GrayLevel::White);
-    draw_centered(canvas, 704, "RESTORES 6% ENERGY PER MINUTE", 2);
-    draw_centered(canvas, 745, "PRESS WAKE UP TO END REST", 1);
+                          "WAKKER", 3, GrayLevel::White);
+    draw_centered(canvas, 704, "6% ENERGIE PER MINUUT", 2);
+    draw_centered(canvas, 745, "DRUK OP WAKKER OM TE STOPPEN", 1);
 }
 
 void desktop_pet_page_render_outing(
@@ -1397,19 +1397,19 @@ void desktop_pet_page_render_test(Canvas &canvas,
 {
     canvas.set_rotation(CanvasRotation::Deg90CounterClockwise);
     canvas.clear(GrayLevel::White);
-    canvas.draw_text(25, 25, "PET TEST PANEL", 4);
+    canvas.draw_text(25, 25, "TESTPANEEL", 4);
     draw_button(canvas, kCloseTestRect, "X", false);
 
     char scores[64] = {};
     std::snprintf(scores, sizeof(scores),
-                  "%s  DAY %u  GROWTH %u  LOVE %u",
+                  "%s  DAG %u  GROEI %u  LIEFDE %u",
                   desktop_pet_state_stage_label(state),
                   static_cast<unsigned>(state.pet.day),
                   static_cast<unsigned>(state.pet.growth),
                   static_cast<unsigned>(state.pet.bond));
     draw_centered(canvas, 115, scores, 2);
     if (state.pet.stage == PetLifeStage::Egg) {
-        std::snprintf(scores, sizeof(scores), "HATCH %u / %u",
+        std::snprintf(scores, sizeof(scores), "UITKOMEN %u / %u",
                       static_cast<unsigned>(state.hatch_taps),
                       static_cast<unsigned>(kDesktopPetRequiredHatchTaps));
     } else {
@@ -1422,31 +1422,31 @@ void desktop_pet_page_render_test(Canvas &canvas,
     }
     draw_centered(canvas, 155, scores, 2);
     std::snprintf(scores, sizeof(scores),
-                  "FULLNESS %u  ENERGY %u  STREAK %u",
+                  "BUIK %u  ENERGIE %u  REEKS %u",
                   static_cast<unsigned>(state.pet.needs.food),
                   static_cast<unsigned>(state.pet.needs.energy),
                   static_cast<unsigned>(state.pet.care_streak));
     draw_centered(canvas, 195, scores, 2);
 
     if (state.pet.stage == PetLifeStage::Egg) {
-        draw_centered(canvas, 285, "CLOSE THIS PANEL", 3);
-        draw_centered(canvas, 350, "THEN TAP THE EGG GENTLY", 3);
-        draw_centered(canvas, 425, "EACH TAP IS SAVED", 2);
+        draw_centered(canvas, 285, "SLUIT DIT PANEEL", 3);
+        draw_centered(canvas, 350, "TIK DAN ZACHT OP HET EI", 3);
+        draw_centered(canvas, 425, "ELKE TIK WORDT BEWAARD", 2);
     } else {
-        draw_button(canvas, kNextDayRect, "NEXT DAY", false);
-        draw_button(canvas, kAddGrowthRect, "+30 GROWTH", false);
-        draw_button(canvas, kAddLoveRect, "+20 LOVE", false);
-        draw_button(canvas, kReduceEnergyRect, "-30 ENERGY", false);
-        draw_button(canvas, kSleepNowRect, "SLEEP NOW", false);
-        draw_button(canvas, kGoOutRect, "GO OUT", false);
+        draw_button(canvas, kNextDayRect, "VOLGENDE DAG", false);
+        draw_button(canvas, kAddGrowthRect, "+30 GROEI", false);
+        draw_button(canvas, kAddLoveRect, "+20 LIEFDE", false);
+        draw_button(canvas, kReduceEnergyRect, "-30 ENERGIE", false);
+        draw_button(canvas, kSleepNowRect, "NU SLAPEN", false);
+        draw_button(canvas, kGoOutRect, "NAAR BUITEN", false);
     }
     draw_button(canvas, kResetRect,
-                reset_confirmation ? "CONFIRM RESET" : "RESET PET",
+                reset_confirmation ? "BEVESTIG RESET" : "RESET DIER",
                 reset_confirmation);
     draw_centered(canvas, 681,
                   reset_confirmation
-                      ? "TAP RESET AGAIN TO CONFIRM"
-                      : "TEST CHANGES SAVE TO THE PET RECORD",
+                      ? "TIK RESET NOGMAALS"
+                      : "TESTWIJZIGINGEN WORDEN BEWAARD",
                   2);
 }
 
@@ -1494,18 +1494,18 @@ void desktop_pet_page_render_evolution(
             : target_mask;
 
     const char *title = adult_evolution
-                            ? "OUR JOURNEY SHAPED ME..."
+                            ? "ONZE REIS VORMDE MIJ..."
                         : youth_evolution
-                            ? "MY PERSONALITY IS BLOOMING..."
-                            : "SOMETHING IS HAPPENING...";
+                            ? "MIJN KARAKTER BLOEIT..."
+                            : "ER GEBEURT IETS...";
     if (frame == DesktopPetEvolutionFrame::Silhouette) {
         title = adult_evolution
-                    ? "GROWING INTO MYSELF..."
-                    : (youth_evolution ? "FINDING MY PATH..." : "GROWING...");
+                    ? "IK WORD MEZELF..."
+                    : (youth_evolution ? "IK VIND MIJN WEG..." : "GROEIEN...");
     } else if (frame == DesktopPetEvolutionFrame::Revealed) {
         title = adult_evolution
-                    ? "I'M ALL GROWN UP!"
-                    : (youth_evolution ? "I FOUND MY PATH!" : "LOOK! I GREW!");
+                    ? "IK BEN VOLWASSEN!"
+                    : (youth_evolution ? "IK VOND MIJN WEG!" : "KIJK! IK BEN GEGROEID!");
     }
     draw_centered(canvas, 82, title,
                   frame == DesktopPetEvolutionFrame::Starting ? 2 : 3);
@@ -1537,46 +1537,46 @@ void desktop_pet_page_render_evolution(
     if (frame == DesktopPetEvolutionFrame::Starting) {
         draw_centered(canvas, 650,
                       adult_evolution
-                          ? "EVERY MOMENT HELPED ME GROW."
+                          ? "ELK MOMENT HELPT ME GROEIEN."
                       : youth_evolution
-                          ? "ALL OUR DAYS SHAPED WHO I AM."
-                          : "A WARM LIGHT SURROUNDS ME.",
+                          ? "ONZE DAGEN MAAKTEN MIJ ZO."
+                          : "EEN WARM LICHT OMRINGT MIJ.",
                       2);
     } else if (frame == DesktopPetEvolutionFrame::Silhouette) {
         draw_centered(canvas, 650,
                       adult_evolution
-                          ? "ONE LAST BRIGHT MOMENT..."
+                          ? "NOG EEN HELDER MOMENT..."
                       : youth_evolution
-                          ? "ONE MORE MOMENT..."
-                          : "MY EARS ARE GETTING LONGER!",
+                          ? "NOG EEN MOMENT..."
+                          : "MIJN OREN WORDEN LANGER!",
                       2);
     } else {
         if (adult_evolution) {
-            const char *path_line = "OUR ADULT JOURNEY BEGINS!";
+            const char *path_line = "ONZE GROTE REIS BEGINT!";
             if (state.pet.branch == PetPersonalityBranch::Foodie) {
-                path_line = "THE FOODIE IN ME GREW STRONG!";
+                path_line = "DE SNOEPER IN MIJ GROEIT!";
             } else if (state.pet.branch ==
                        PetPersonalityBranch::Affectionate) {
-                path_line = "MY HEART GREW WITH OUR BOND!";
+                path_line = "MIJN HART GROEIT MET ONZE BAND!";
             } else if (state.pet.branch == PetPersonalityBranch::Active) {
-                path_line = "I'M READY FOR BIG ADVENTURES!";
+                path_line = "IK BEN KLAAR VOOR AVONTUUR!";
             }
             draw_centered(canvas, 650, path_line, 2);
         } else if (youth_evolution) {
-            const char *path_line = "MY YOUTH PATH BEGINS!";
+            const char *path_line = "MIJN JONGE WEG BEGINT!";
             if (state.pet.branch == PetPersonalityBranch::Foodie) {
-                path_line = "MY FOODIE PATH BEGINS!";
+                path_line = "MIJN SNOEPWEG BEGINT!";
             } else if (state.pet.branch ==
                        PetPersonalityBranch::Affectionate) {
-                path_line = "MY HEART PATH BEGINS!";
+                path_line = "MIJN HARTENWEG BEGINT!";
             } else if (state.pet.branch == PetPersonalityBranch::Active) {
-                path_line = "MY ACTIVE PATH BEGINS!";
+                path_line = "MIJN ACTIEVE WEG BEGINT!";
             }
             draw_centered(canvas, 650, path_line, 2);
         } else {
             char stage_line[32] = {};
             std::snprintf(stage_line, sizeof(stage_line),
-                          "WELCOME TO THE %s STAGE!",
+                          "WELKOM IN FASE: %s!",
                           desktop_pet_state_stage_label(state));
             draw_centered(canvas, 650, stage_line, 2);
         }
@@ -1592,13 +1592,13 @@ void desktop_pet_page_render_care_celebration(
     canvas.set_rotation(CanvasRotation::Deg90CounterClockwise);
     canvas.clear(GrayLevel::White);
 
-    draw_centered(canvas, 34, "A LITTLE CELEBRATION", 2);
+    draw_centered(canvas, 34, "EEN KLEIN FEESTJE", 2);
 
     char day_count[8] = {};
     std::snprintf(day_count, sizeof(day_count), "%u",
                   static_cast<unsigned>(milestone_days));
     draw_centered(canvas, 70, day_count, 8);
-    draw_centered(canvas, 145, "DAYS TOGETHER", 4);
+    draw_centered(canvas, 145, "DAGEN SAMEN", 4);
 
     const DesktopPetPose pose =
         frame == DesktopPetCelebrationFrame::Proud
@@ -1641,12 +1641,12 @@ void desktop_pet_page_render_care_celebration(
         canvas,
         kCareCelebrationMessageRect,
         frame == DesktopPetCelebrationFrame::Proud
-            ? "LOOK HOW FAR WE'VE COME!"
-            : "THANK YOU FOR CARING FOR ME!",
+            ? "KIJK HOE VER WE ZIJN!"
+            : "BEDANKT VOOR JE ZORG!",
         2,
         GrayLevel::White);
     draw_centered(canvas, 754,
-                  "EVERY DAY TOGETHER MATTERS.", 2);
+                  "ELKE DAG SAMEN TELT.", 2);
 }
 
 void desktop_pet_page_render_personality_choice(
@@ -1657,20 +1657,20 @@ void desktop_pet_page_render_personality_choice(
     canvas.set_rotation(CanvasRotation::Deg90CounterClockwise);
     canvas.clear(GrayLevel::White);
 
-    draw_centered(canvas, 55, "CHOOSE OUR NEXT", 4);
-    draw_centered(canvas, 100, "ADVENTURE", 4);
-    draw_centered(canvas, 165, "ONE LAST MOMENT TOGETHER", 2);
+    draw_centered(canvas, 55, "KIES ONS VOLGENDE", 4);
+    draw_centered(canvas, 100, "AVONTUUR", 4);
+    draw_centered(canvas, 165, "NOG EEN MOMENT SAMEN", 2);
 
-    draw_button(canvas, kFoodieChoiceRect, "SHARE A SNACK", false);
-    draw_centered(canvas, kFoodieChoiceRect.y + 87, "FOODIE PATH", 2);
-    draw_button(canvas, kAffectionateChoiceRect, "STAY CLOSE", false);
+    draw_button(canvas, kFoodieChoiceRect, "DEEL EEN HAP", false);
+    draw_centered(canvas, kFoodieChoiceRect.y + 87, "SNOEPERWEG", 2);
+    draw_button(canvas, kAffectionateChoiceRect, "BLIJF DICHTBIJ", false);
     draw_centered(canvas, kAffectionateChoiceRect.y + 87,
-                  "AFFECTIONATE PATH", 2);
-    draw_button(canvas, kActiveChoiceRect, "RACE OUTSIDE", false);
-    draw_centered(canvas, kActiveChoiceRect.y + 87, "ACTIVE PATH", 2);
+                  "KNUFFELWEG", 2);
+    draw_button(canvas, kActiveChoiceRect, "RENNEN BUITEN", false);
+    draw_centered(canvas, kActiveChoiceRect.y + 87, "ACTIEVE WEG", 2);
 
-    draw_centered(canvas, 690, "THIS CHOICE SHAPES THE YOUTH STAGE", 2);
-    draw_centered(canvas, 735, "TAP THE MOMENT THAT FEELS LIKE US", 2);
+    draw_centered(canvas, 690, "DEZE KEUZE VORMT DE JEUGDFASE", 2);
+    draw_centered(canvas, 735, "KIES HET MOMENT DAT BIJ ONS PAST", 2);
 }
 
 void desktop_pet_page_render_name_editor(
@@ -1686,9 +1686,9 @@ void desktop_pet_page_render_name_editor(
     if (can_cancel) {
         draw_name_back_arrow(canvas);
     }
-    draw_centered(canvas, 30, "NAME YOUR FRIEND", 3);
+    draw_centered(canvas, 30, "NOEM JE VRIEND", 3);
     draw_centered(canvas, 72,
-                  can_cancel ? "CHOOSE A NEW NAME" : "A NAME MAKES IT YOURS",
+                  can_cancel ? "KIES EEN NIEUWE NAAM" : "EEN NAAM MAAKT HET JOUW",
                   2);
     canvas.draw_rect(kNameInputRect.x, kNameInputRect.y,
                      kNameInputRect.width, kNameInputRect.height,
@@ -1700,7 +1700,7 @@ void desktop_pet_page_render_name_editor(
     const char *safe_text = text == nullptr ? "" : text;
     char preview[kDesktopPetNameMaximumLength + 12U] = {};
     std::snprintf(preview, sizeof(preview),
-                  safe_text[0] == '\0' ? "YOUR PET_" : "%s_",
+                  safe_text[0] == '\0' ? "JE DIER_" : "%s_",
                   safe_text);
     draw_centered_in_rect(canvas, kNameInputRect, preview, 4);
 
@@ -1712,7 +1712,7 @@ void desktop_pet_page_render_name_editor(
                          text_width(count_text, 2) - 10,
                      232, count_text, 2);
     if (input_error) {
-        canvas.draw_text(26, 232, "TYPE AT LEAST 1 CHARACTER", 1);
+        canvas.draw_text(26, 232, "TYP MINSTENS 1 TEKEN", 1);
     }
 
     constexpr const char *kRow1Labels[] = {
@@ -1754,19 +1754,19 @@ void desktop_pet_page_render_name_editor(
                   keyboard_mode == DesktopPetKeyboardMode::Letters
                       ? "123"
                       : "ABC");
-    draw_name_key(canvas, kNameSpaceRect, "SPACE");
-    draw_name_key(canvas, kNameDeleteRect, "DELETE", 2);
-    draw_name_key(canvas, kNameClearRect, "CLEAR", 2);
+    draw_name_key(canvas, kNameSpaceRect, "SPATIE");
+    draw_name_key(canvas, kNameDeleteRect, "WISSEN", 2);
+    draw_name_key(canvas, kNameClearRect, "LEEG", 2);
     canvas.fill_rect(kNameApplyRect.x, kNameApplyRect.y,
                      kNameApplyRect.width, kNameApplyRect.height,
                      GrayLevel::Black);
-    draw_centered_in_rect(canvas, kNameApplyRect, "SAVE NAME", 3,
+    draw_centered_in_rect(canvas, kNameApplyRect, "BEWAAR", 3,
                           GrayLevel::White);
     draw_centered(canvas, 712,
-                  can_cancel ? "BACK KEEPS THE CURRENT NAME"
-                             : "THIS FRIEND IS WAITING FOR A NAME",
+                  can_cancel ? "TERUG BEHOUDT DE NAAM"
+                             : "DEZE VRIEND WACHT OP EEN NAAM",
                   2);
-    draw_centered(canvas, 753, "LETTERS  NUMBERS  ONE SPACE", 1);
+    draw_centered(canvas, 753, "LETTERS  CIJFERS  1 SPATIE", 1);
 }
 
 DesktopPetAction desktop_pet_page_action_at(bool test_open, int x, int y)

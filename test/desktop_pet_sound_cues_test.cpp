@@ -55,7 +55,7 @@ int main()
     state.pet.needs.energy = 80U;
     state.pet.needs.joy = 35U;
     cue = desktop_pet_sound_for_performance(
-        state, DesktopPetPerformance::Speaking, "EARS ARE HEAVY TODAY.");
+        state, DesktopPetPerformance::Speaking, "MIJN OREN ZIJN ZWAAR VANDAAG.");
     assert(cue.pattern == StickyBuzzerPattern::VoiceSad);
 
     state.pet.needs.joy = 80U;

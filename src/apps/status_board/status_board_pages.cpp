@@ -232,19 +232,19 @@ const char *status_title(StatusBoardStatus status)
 {
     switch (status) {
     case StatusBoardStatus::Busy:
-        return "BUSY";
+        return "DRUK";
     case StatusBoardStatus::Meeting:
-        return "MEETING";
+        return "OVERLEG";
     case StatusBoardStatus::OnCall:
-        return "ON CALL";
+        return "BELLEN";
     case StatusBoardStatus::OpenToTalk:
-        return "OPEN TO TALK";
+        return "KOM PRATEN";
     case StatusBoardStatus::Rest:
-        return "REST";
+        return "RUST";
     case StatusBoardStatus::Custom:
-        return "CUSTOM";
+        return "EIGEN";
     }
-    return "UNKNOWN";
+    return "ONBEKEND";
 }
 
 void draw_status_label(Canvas &canvas,
@@ -258,9 +258,9 @@ void draw_status_label(Canvas &canvas,
     switch (status) {
     case StatusBoardStatus::OpenToTalk:
         draw_centered_text_in_rect(
-            canvas, rect, first_line_y, "OPEN TO", 2, color);
+            canvas, rect, first_line_y, "KOM", 2, color);
         draw_centered_text_in_rect(
-            canvas, rect, second_line_y, "TALK", 2, color);
+            canvas, rect, second_line_y, "PRATEN", 2, color);
         break;
     default:
         draw_centered_text_in_rect(
@@ -323,9 +323,9 @@ void draw_display_title(Canvas &canvas,
     switch (status) {
     case StatusBoardStatus::OpenToTalk:
         draw_centered_text_in_rect(
-            canvas, kTextRegion, 150, "OPEN TO", 8, GrayLevel::White);
+            canvas, kTextRegion, 150, "KOM", 8, GrayLevel::White);
         draw_centered_text_in_rect(
-            canvas, kTextRegion, 235, "TALK", 9, GrayLevel::White);
+            canvas, kTextRegion, 235, "PRATEN", 9, GrayLevel::White);
         return;
     case StatusBoardStatus::Busy:
     case StatusBoardStatus::Meeting:
@@ -388,7 +388,7 @@ void draw_number_keyboard(Canvas &canvas)
     }
     draw_centered_text(canvas,
                        355,
-                       "NUMBER KEYS",
+                       "CIJFERS",
                        2,
                        GrayLevel::Black);
 }
@@ -415,12 +415,12 @@ void status_board_page_render_menu(Canvas &canvas,
     begin_landscape_page(canvas, GrayLevel::White);
     draw_centered_text(canvas,
                        28,
-                       "STICKY STATUS BOARD",
+                       "STICKY STATUSBORD",
                        4,
                        GrayLevel::Black);
     draw_centered_text(canvas,
                        68,
-                       "SELECT ONE TO DISPLAY",
+                       "KIES WAT JE TOONT",
                        2,
                        GrayLevel::Black);
 
@@ -511,7 +511,7 @@ void status_board_page_render_custom_input(
     const char *safe_text = text == nullptr ? "" : text;
     char preview[24] = {};
     if (safe_text[0] == '\0') {
-        std::snprintf(preview, sizeof(preview), "TYPE STATUS_");
+        std::snprintf(preview, sizeof(preview), "TYP STATUS_");
     } else {
         std::snprintf(preview, sizeof(preview), "%s_", safe_text);
     }
@@ -537,7 +537,7 @@ void status_board_page_render_custom_input(
     if (input_error) {
         canvas.draw_text(kInputRect.x + 14,
                          132,
-                         "TYPE AT LEAST 1 CHARACTER",
+                         "TYP MINSTENS 1 TEKEN",
                          1,
                          GrayLevel::Black);
     }
@@ -555,10 +555,10 @@ void status_board_page_render_custom_input(
                     : "ABC",
                 false,
                 2);
-    draw_button(canvas, kSpaceRect, "SPACE", false, 3);
-    draw_button(canvas, kDeleteRect, "DELETE", false, 2);
-    draw_button(canvas, kClearRect, "CLEAR", false, 2);
-    draw_button(canvas, kApplyRect, "APPLY", true, 3);
+    draw_button(canvas, kSpaceRect, "SPATIE", false, 3);
+    draw_button(canvas, kDeleteRect, "WISSEN", false, 2);
+    draw_button(canvas, kClearRect, "LEEG", false, 2);
+    draw_button(canvas, kApplyRect, "KLAAR", true, 3);
 }
 
 StatusBoardAction status_board_page_action_at(

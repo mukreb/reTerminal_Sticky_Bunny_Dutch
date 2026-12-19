@@ -298,7 +298,7 @@ void pomodoro_page_render_setup(Canvas &canvas, uint32_t selected_seconds)
     draw_centered_text(canvas, time_y, time_text, scale);
     draw_centered_text(canvas,
                        time_y + 7 * scale + kTimeSelectedGap,
-                       "SELECTED",
+                       "GEKOZEN",
                        kSelectedScale);
 
     constexpr const char *kPresetTop[] = {"15", "25", "60"};
@@ -341,7 +341,7 @@ void pomodoro_page_render_setup(Canvas &canvas, uint32_t selected_seconds)
     }
 
     draw_button(canvas, kStartRect, "START", true, 4);
-    draw_button(canvas, kCustomTimeRect, "CUSTOM TIME", false, 3);
+    draw_button(canvas, kCustomTimeRect, "EIGEN TIJD", false, 3);
 }
 
 void pomodoro_page_render_custom_time(Canvas &canvas,
@@ -352,7 +352,7 @@ void pomodoro_page_render_custom_time(Canvas &canvas,
 {
     begin_page(canvas);
     draw_pomodoro_mark(canvas);
-    draw_centered_text(canvas, 70, "CUSTOM TIME", 3);
+    draw_centered_text(canvas, 70, "EIGEN TIJD", 3);
     draw_segmented_ring(canvas, 270, 165, 6);
 
     char time_text[16] = {};
@@ -363,7 +363,7 @@ void pomodoro_page_render_custom_time(Canvas &canvas,
                   static_cast<unsigned>(minutes),
                   static_cast<unsigned>(seconds));
     draw_centered_text(canvas, 235, time_text, 5);
-    canvas.draw_text(123, 300, "HR", 2);
+    canvas.draw_text(123, 300, "UUR", 2);
     canvas.draw_text(222, 300, "MIN", 2);
     canvas.draw_text(324, 300, "SEC", 2);
 
@@ -378,7 +378,7 @@ void pomodoro_page_render_custom_time(Canvas &canvas,
 
     constexpr const char *kKeyLabels[] = {
         "1", "2", "3", "4", "5", "6",
-        "7", "8", "9", "CLEAR", "0", "DELETE",
+        "7", "8", "9", "LEEG", "0", "WISSEN",
     };
     for (int index = 0; index < 12; ++index) {
         const Rect &rect = kKeypadRects[index];
@@ -394,9 +394,9 @@ void pomodoro_page_render_custom_time(Canvas &canvas,
                                    GrayLevel::Black);
     }
 
-    draw_button(canvas, kUseCustomRect, "USE THIS TIME", true, 4);
+    draw_button(canvas, kUseCustomRect, "GEBRUIK TIJD", true, 4);
     draw_centered_text_in_rect(
-        canvas, kBackRect, "BACK", 3, GrayLevel::Black);
+        canvas, kBackRect, "TERUG", 3, GrayLevel::Black);
 }
 
 void pomodoro_page_render_timer(Canvas &canvas,
@@ -407,17 +407,17 @@ void pomodoro_page_render_timer(Canvas &canvas,
     begin_page(canvas);
     const bool paused = page == PomodoroPage::Paused;
     draw_timer_content(canvas,
-                       paused ? "PAUSED" : nullptr,
+                       paused ? "GEPAUZEERD" : nullptr,
                        remaining_seconds,
                        total_seconds,
-                       "TIME LEFT");
+                       "TIJD OVER");
     draw_button(canvas,
                 kPrimaryTimerRect,
-                paused ? "RESUME" : "PAUSE",
+                paused ? "HERVAT" : "PAUZE",
                 true,
                 4);
     draw_centered_text_in_rect(
-        canvas, kSecondaryTimerRect, "END SESSION", 3, GrayLevel::Black);
+        canvas, kSecondaryTimerRect, "STOP SESSIE", 3, GrayLevel::Black);
 }
 
 void pomodoro_page_render_end_confirmation(Canvas &canvas,
@@ -429,7 +429,7 @@ void pomodoro_page_render_end_confirmation(Canvas &canvas,
                        nullptr,
                        remaining_seconds,
                        total_seconds,
-                       "TIME LEFT");
+                       "TIJD OVER");
 
     // Covers only the center of the active timer with a compact modal.
     // 仅在当前倒计时中央覆盖一个紧凑确认弹窗。
@@ -448,32 +448,32 @@ void pomodoro_page_render_end_confirmation(Canvas &canvas,
                      kEndDialogRect.width - 4,
                      kEndDialogRect.height - 4,
                      GrayLevel::Black);
-    draw_centered_text(canvas, 272, "END SESSION?", 3);
-    draw_centered_text(canvas, 312, "ARE YOU SURE?", 2);
-    draw_button(canvas, kCancelEndRect, "CANCEL", false, 3);
-    draw_button(canvas, kConfirmEndRect, "END", true, 3);
+    draw_centered_text(canvas, 272, "SESSIE STOPPEN?", 3);
+    draw_centered_text(canvas, 312, "WEET JE HET ZEKER?", 2);
+    draw_button(canvas, kCancelEndRect, "ANNULEER", false, 3);
+    draw_button(canvas, kConfirmEndRect, "STOP", true, 3);
 }
 
 void pomodoro_page_render_alarm(Canvas &canvas, uint32_t focused_seconds)
 {
     begin_page(canvas);
     draw_timer_content(
-        canvas, "TIME'S UP", 0U, focused_seconds, "ALARM SOUNDING");
+        canvas, "TIJD IS OP", 0U, focused_seconds, "ALARM KLINKT");
 
     char focused_text[32] = {};
     if (focused_seconds % 60U == 0U) {
         std::snprintf(focused_text,
                       sizeof(focused_text),
-                      "%lu MIN FOCUSED",
+                      "%lu MIN GEFOCUST",
                       static_cast<unsigned long>(focused_seconds / 60U));
     } else {
         std::snprintf(focused_text,
                       sizeof(focused_text),
-                      "%lu SEC FOCUSED",
+                      "%lu SEC GEFOCUST",
                       static_cast<unsigned long>(focused_seconds));
     }
     draw_centered_text(canvas, 565, focused_text, 2);
-    draw_button(canvas, kEndAlarmRect, "END", true, 4);
+    draw_button(canvas, kEndAlarmRect, "STOP", true, 4);
 }
 
 PomodoroAction pomodoro_page_action_at(PomodoroPage page, int x, int y)

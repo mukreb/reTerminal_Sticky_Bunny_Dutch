@@ -54,8 +54,8 @@ void touch_test_pattern_render(Canvas &canvas)
                      canvas.height() - 20,
                      GrayLevel::Black);
 
-    constexpr char kTitle[] = "TOUCH 5 POINT TEST";
-    constexpr char kInstruction[] = "TAP EACH TARGET";
+    constexpr char kTitle[] = "AANRAAKTEST 5 PUNTEN";
+    constexpr char kInstruction[] = "TIK OP ELK DOEL";
     canvas.draw_text((canvas.width() - text_width(kTitle, 3)) / 2,
                      22,
                      kTitle,

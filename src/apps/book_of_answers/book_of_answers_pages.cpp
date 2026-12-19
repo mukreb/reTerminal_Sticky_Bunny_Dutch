@@ -226,7 +226,7 @@ void begin_page(Canvas &canvas)
 
 void draw_header(Canvas &canvas, int scale = 3)
 {
-    draw_centered_text(canvas, 25, "BOOK OF ANSWERS", scale);
+    draw_centered_text(canvas, 25, "BOEK VAN ANTWOORDEN", scale);
     canvas.fill_rect(32, 69, 190, 2, GrayLevel::Black);
     canvas.fill_rect(258, 69, 190, 2, GrayLevel::Black);
     draw_sparkle(canvas, 240, 70, 10);
@@ -242,8 +242,8 @@ void draw_transition_footer(Canvas &canvas,
 
 void draw_result_controls(Canvas &canvas)
 {
-    draw_button(canvas, kAskAgainRect, "ASK AGAIN", true, 4);
-    draw_button(canvas, kEndButtonRect, "END", false, 3);
+    draw_button(canvas, kAskAgainRect, "OPNIEUW", true, 4);
+    draw_button(canvas, kEndButtonRect, "STOP", false, 3);
 }
 
 }  // namespace
@@ -253,8 +253,8 @@ void book_of_answers_page_render_home(Canvas &canvas,
 {
     begin_page(canvas);
     draw_header(canvas);
-    draw_centered_text(canvas, 116, "THINK OF A QUESTION", 3);
-    draw_centered_text(canvas, 154, "IN YOUR HEART", 3);
+    draw_centered_text(canvas, 116, "BEDENK EEN VRAAG", 3);
+    draw_centered_text(canvas, 154, "IN JE HART", 3);
 
     pixel_asset_draw_centered(
         canvas,
@@ -262,34 +262,34 @@ void book_of_answers_page_render_home(Canvas &canvas,
         390,
         book_of_answers_asset(BookOfAnswersAssetId::Home));
 
-    draw_centered_text(canvas, 590, "ANSWER TYPE", 2);
+    draw_centered_text(canvas, 590, "SOORT ANTWOORD", 2);
     draw_button(canvas,
                 kMessageModeRect,
-                "MESSAGE",
+                "BOODSCHAP",
                 mode == BookOfAnswersMode::Message,
                 3);
     draw_button(canvas,
                 kCrystalModeRect,
-                "YES / NO",
+                "JA / NEE",
                 mode == BookOfAnswersMode::Crystal,
                 3);
-    draw_centered_text(canvas, 710, "SHAKE GENTLY FOR 3 SEC", 2);
-    draw_centered_text(canvas, 744, "TO RECEIVE YOUR ANSWER", 2);
+    draw_centered_text(canvas, 710, "SCHUD 3 SEC ZACHTJES", 2);
+    draw_centered_text(canvas, 744, "VOOR JE ANTWOORD", 2);
 }
 
 void book_of_answers_page_render_shaking(Canvas &canvas,
                                          BookOfAnswersShakeFrame frame)
 {
     begin_page(canvas);
-    draw_centered_text(canvas, 74, "THINK OF A QUESTION", 3);
-    draw_centered_text(canvas, 112, "IN YOUR HEART", 3);
+    draw_centered_text(canvas, 74, "BEDENK EEN VRAAG", 3);
+    draw_centered_text(canvas, 112, "IN JE HART", 3);
 
     const BookOfAnswersAssetId asset =
         frame == BookOfAnswersShakeFrame::Left
             ? BookOfAnswersAssetId::ShakeLeft
             : BookOfAnswersAssetId::ShakeRight;
     pixel_asset_draw_centered(canvas, 240, 360, book_of_answers_asset(asset));
-    draw_transition_footer(canvas, "THE CRYSTAL IS MOVING", "SHAKING...");
+    draw_transition_footer(canvas, "DE BOL BEWEEGT", "SCHUDDEN...");
 }
 
 void book_of_answers_page_render_thinking(
@@ -297,8 +297,8 @@ void book_of_answers_page_render_thinking(
     BookOfAnswersAnimationFrame frame)
 {
     begin_page(canvas);
-    draw_centered_text(canvas, 74, "HOLD STILL", 3);
-    draw_centered_text(canvas, 112, "LET THE CRYSTAL SETTLE", 2);
+    draw_centered_text(canvas, 74, "HOU STIL", 3);
+    draw_centered_text(canvas, 112, "LAAT DE BOL TOT RUST KOMEN", 2);
     pixel_asset_draw_centered(
         canvas,
         240,
@@ -307,7 +307,7 @@ void book_of_answers_page_render_thinking(
             frame == BookOfAnswersAnimationFrame::Primary
                 ? BookOfAnswersAssetId::Thinking
                 : BookOfAnswersAssetId::ThinkingAlt));
-    draw_transition_footer(canvas, "KEEP YOUR QUESTION IN MIND", "THINKING...");
+    draw_transition_footer(canvas, "HOU JE VRAAG IN GEDACHTE", "DENKEN...");
 }
 
 void book_of_answers_page_render_revealing(
@@ -315,8 +315,8 @@ void book_of_answers_page_render_revealing(
     BookOfAnswersAnimationFrame frame)
 {
     begin_page(canvas);
-    draw_centered_text(canvas, 74, "THE CRYSTAL", 3);
-    draw_centered_text(canvas, 112, "HAS DECIDED", 3);
+    draw_centered_text(canvas, 74, "DE BOL", 3);
+    draw_centered_text(canvas, 112, "HEEFT BESLIST", 3);
     pixel_asset_draw_centered(
         canvas,
         240,
@@ -325,7 +325,7 @@ void book_of_answers_page_render_revealing(
             frame == BookOfAnswersAnimationFrame::Primary
                 ? BookOfAnswersAssetId::Revealing
                 : BookOfAnswersAssetId::RevealingAlt));
-    draw_transition_footer(canvas, "YOUR ANSWER IS READY", "REVEALING...");
+    draw_transition_footer(canvas, "JE ANTWOORD IS KLAAR", "ONTHULLEN...");
 }
 
 void book_of_answers_page_render_shake_longer(
@@ -333,8 +333,8 @@ void book_of_answers_page_render_shake_longer(
     BookOfAnswersAnimationFrame frame)
 {
     begin_page(canvas);
-    draw_centered_text(canvas, 76, "SHAKE FOR 3 SECONDS", 3);
-    draw_centered_text(canvas, 121, "KEEP YOUR QUESTION IN MIND", 2);
+    draw_centered_text(canvas, 76, "SCHUD 3 SECONDEN", 3);
+    draw_centered_text(canvas, 121, "HOU JE VRAAG IN GEDACHTE", 2);
     pixel_asset_draw_centered(
         canvas,
         240,
@@ -394,7 +394,7 @@ void book_of_answers_page_render_crystal_result(Canvas &canvas,
                                                 BookOfAnswersAnimationFrame frame)
 {
     begin_page(canvas);
-    draw_centered_text(canvas, 64, "THE CRYSTAL HAS DECIDED", 2);
+    draw_centered_text(canvas, 64, "DE BOL HEEFT BESLIST", 2);
 
     pixel_asset_draw_centered(
         canvas,

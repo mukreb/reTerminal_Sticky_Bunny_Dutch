@@ -75,13 +75,13 @@ const char *rewarded_message(DesktopPetAction action)
 {
     switch (action) {
     case DesktopPetAction::Feed:
-        return "YUM! THAT WAS DELICIOUS!";
+        return "LEKKER! HEERLIJK WAS DAT!";
     case DesktopPetAction::Pet:
-        return "THAT FEELS SO NICE!";
+        return "DAT VOELT ZO FIJN!";
     case DesktopPetAction::Play:
-        return "LET'S CHASE IT!";
+        return "KOM, ACHTERNA!";
     default:
-        return "LET'S SPEND TODAY TOGETHER.";
+        return "LAAT ONS SAMEN DE DAG DOEN.";
     }
 }
 
@@ -89,13 +89,13 @@ const char *companion_message(DesktopPetAction action)
 {
     switch (action) {
     case DesktopPetAction::Feed:
-        return "I'M FULL, BUT THANK YOU!";
+        return "IK BEN VOL, MAAR DANKJE!";
     case DesktopPetAction::Pet:
-        return "I LOVE YOUR GENTLE PATS.";
+        return "IK HOUD VAN JE ZACHTE KNUFFELS.";
     case DesktopPetAction::Play:
-        return "ONE MORE LITTLE HOP!";
+        return "NOG EEN KLEIN HUPJE!";
     default:
-        return "LET'S SPEND TODAY TOGETHER.";
+        return "LAAT ONS SAMEN DE DAG DOEN.";
     }
 }
 
@@ -110,37 +110,37 @@ const char *personality_care_message(const DesktopPetState &state,
     switch (state.pet.branch) {
     case PetPersonalityBranch::Foodie:
         if (action == DesktopPetAction::Feed) {
-            return adult ? "I KNOW ALL THE BEST FLAVORS!"
-                         : "I SAVED THE BEST BITE!";
+            return adult ? "IK KEN ALLE LEKKERSTE SMAKEN!"
+                         : "IK HEB DE BESTE HAP BEWAARD!";
         }
         if (action == DesktopPetAction::Pet) {
-            return adult ? "A PAT AFTER DINNER IS PERFECT."
-                         : "PATS MAKE SNACKS BETTER!";
+            return adult ? "EEN KNUFFEL NA HET ETEN IS TOP."
+                         : "KNUFFELS MAKEN SNOEP LEKKERDER!";
         }
-        return adult ? "LET'S ROLL OFF THAT SNACK!"
-                     : "RACE YOU TO THE KITCHEN!";
+        return adult ? "LAAT ONS DAT HAPJE UITRENNEN!"
+                     : "WIE IS ER EERST IN DE KEUKEN?";
     case PetPersonalityBranch::Affectionate:
         if (action == DesktopPetAction::Feed) {
-            return adult ? "EVERY MEAL IS WARMER WITH YOU."
-                         : "SHARING MAKES IT TASTIER!";
+            return adult ? "MET JOU SMAAKT ELKE MAALTIJD BETER."
+                         : "DELEN MAAKT HET LEKKERDER!";
         }
         if (action == DesktopPetAction::Pet) {
-            return adult ? "I'LL ALWAYS SAVE YOU A HUG."
-                         : "STAY RIGHT HERE WITH ME.";
+            return adult ? "IK BEWAAR ALTIJD EEN KNUFFEL."
+                         : "BLIJF LEKKER BIJ MIJ.";
         }
-        return adult ? "OUR PLAYTIME IS MY FAVORITE."
-                     : "I LOVE PLAYING TOGETHER!";
+        return adult ? "SAMEN SPELEN IS HET LEUKST."
+                     : "IK SPEEL ZO GRAAG SAMEN!";
     case PetPersonalityBranch::Active:
         if (action == DesktopPetAction::Feed) {
-            return adult ? "TRAIL FUEL, THEN WE EXPLORE!"
-                         : "FUEL FOR OUR NEXT RACE!";
+            return adult ? "EERST ETEN, DAN OP VERKENNING!"
+                         : "ENERGIE VOOR DE VOLGENDE RACE!";
         }
         if (action == DesktopPetAction::Pet) {
-            return adult ? "EVEN EXPLORERS NEED A SOFT PAT."
-                         : "A QUICK PAT, THEN WE RUN!";
+            return adult ? "OOK ONTDEKKERS WILLEN KNUFFELS."
+                         : "EEN KNUFFEL, DAN RENNEN WE!";
         }
-        return adult ? "THE NEXT TRAIL IS OURS!"
-                     : "TRY TO KEEP UP!";
+        return adult ? "HET VOLGENDE PAD IS VAN ONS!"
+                     : "PROBEER ME TE VOLGEN!";
     case PetPersonalityBranch::Undecided:
     default:
         return nullptr;
@@ -217,11 +217,11 @@ DesktopPetActionResult apply_care(DesktopPetState &state,
                                             : companion_message(action));
     if (core_result.evolution_became_ready) {
         if (state.pet.stage == PetLifeStage::Hatchling) {
-            result.message = "I'M READY TO GROW!";
+            result.message = "IK BEN KLAAR OM TE GROEIEN!";
         } else if (state.pet.stage == PetLifeStage::Youth) {
-            result.message = "I'M READY TO GROW UP!";
+            result.message = "IK BEN KLAAR OM GROOT TE WORDEN!";
         } else {
-            result.message = "NEXT STAGE IS READY!";
+            result.message = "VOLGENDE FASE IS KLAAR!";
         }
     }
     return result;
@@ -252,7 +252,7 @@ DesktopPetActionResult apply_talk(DesktopPetState &state)
     if (current_context != PetDialogueContext::Idle) {
         const PetDialogueEntry *entry = pet_dialogue_pick(
             state.pet, current_context, random_value);
-        return spoken_result(entry == nullptr ? "I'M LISTENING."
+        return spoken_result(entry == nullptr ? "IK LUISTER."
                                               : entry->text);
     }
 
@@ -264,26 +264,26 @@ DesktopPetActionResult apply_talk(DesktopPetState &state)
         case PetPersonalityBranch::Foodie:
             return spoken_result(
                 adult ? (close_bond
-                             ? "YOU MADE EVERY SHARED MEAL SPECIAL."
-                             : "I LEARNED A NEW RECIPE FOR US.")
+                             ? "JOUW MAALTIJDEN ZIJN SPECIAAL."
+                             : "IK LEERDE EEN NIEUW RECEPT.")
                       : (close_bond
-                             ? "I SAVED MY FAVORITE SNACK FOR YOU."
-                             : "WANT TO SHARE A SNACK?"));
+                             ? "MIJN LIEFSTE HAPJE IS VOOR JOU."
+                             : "WIL JE EEN HAPJE DELEN?"));
         case PetPersonalityBranch::Affectionate:
             return spoken_result(
                 adult ? (close_bond
-                             ? "WE GREW UP SIDE BY SIDE."
-                             : "THIS HOME FEELS WARM WITH YOU.")
-                      : (close_bond ? "YOU'RE MY SAFEST PLACE."
-                                    : "CAN I STAY CLOSE?"));
+                             ? "WE GROEIDEN SAMEN OP."
+                             : "MET JOU IS HET HIER WARM.")
+                      : (close_bond ? "JIJ BENT MIJN VEILIGE PLEK."
+                                    : "MAG IK DICHTBIJ BLIJVEN?"));
         case PetPersonalityBranch::Active:
             return spoken_result(
                 adult ? (close_bond
-                             ? "YOU'RE MY FAVORITE ADVENTURE PARTNER."
-                             : "I FOUND A NEW TRAIL FOR US.")
+                             ? "JIJ BENT MIJN AVONTUURMAATJE."
+                             : "IK VOND EEN NIEUW PAD.")
                       : (close_bond
-                             ? "EVERY ADVENTURE IS BETTER WITH YOU."
-                             : "READY FOR OUR NEXT ADVENTURE?"));
+                             ? "MET JOU IS ELK AVONTUUR LEUKER."
+                             : "KLAAR VOOR HET VOLGENDE AVONTUUR?"));
         case PetPersonalityBranch::Undecided:
         default:
             break;
@@ -291,7 +291,7 @@ DesktopPetActionResult apply_talk(DesktopPetState &state)
     }
     const PetDialogueEntry *entry = pet_dialogue_pick(
         state.pet, PetDialogueContext::Talk, random_value);
-    return spoken_result(entry == nullptr ? "I'M LISTENING."
+    return spoken_result(entry == nullptr ? "IK LUISTER."
                                           : entry->text);
 }
 
@@ -309,8 +309,8 @@ DesktopPetActionResult apply_sleep_toggle(DesktopPetState &state,
             0U,
             0U,
             DesktopPetPose::Idle,
-            should_sleep ? "GOOD NIGHT. STAY CLOSE."
-                         : "GOOD MORNING! I FEEL RESTED.",
+            should_sleep ? "WELTERUSTEN. BLIJF DICHTBIJ."
+                         : "GOEDEMORGEN! IK BEN UITGERUST.",
             should_sleep ? DesktopPetPerformance::FallingAsleep
                          : DesktopPetPerformance::Waking};
 }
@@ -395,7 +395,7 @@ DesktopPetActionResult desktop_pet_state_apply(DesktopPetState &state,
     case DesktopPetAction::NextDay:
         desktop_pet_state_advance_day(state);
         return {true, false, 0U, 0U, DesktopPetPose::Idle,
-                "A NEW DAY TOGETHER!"};
+                "EEN NIEUWE DAG SAMEN!"};
     case DesktopPetAction::AddGrowth: {
         DesktopPetActionResult result = {};
         result.changed = true;
@@ -413,16 +413,16 @@ DesktopPetActionResult desktop_pet_state_apply(DesktopPetState &state,
         if (growth_before < growth_limit &&
             state.pet.growth >= growth_limit) {
             if (state.pet.stage == PetLifeStage::Hatchling) {
-                result.message = "I'M READY TO GROW!";
+                result.message = "IK BEN KLAAR OM TE GROEIEN!";
             } else if (state.pet.stage == PetLifeStage::Youth) {
-                result.message = "I'M READY TO GROW UP!";
+                result.message = "IK BEN KLAAR OM GROOT TE WORDEN!";
             } else {
-                result.message = "NEXT STAGE IS READY!";
+                result.message = "VOLGENDE FASE IS KLAAR!";
             }
         } else if (result.growth_delta > 0U) {
-            result.message = "I FEEL A LITTLE BIGGER!";
+            result.message = "IK VOEL ME EEN BEETJE GROTER!";
         } else {
-            result.message = "GROWTH LIMIT REACHED.";
+            result.message = "MAXIMALE GROEI BEREIKT.";
         }
         return result;
     }
@@ -433,7 +433,7 @@ DesktopPetActionResult desktop_pet_state_apply(DesktopPetState &state,
             20U, 100U - state.pet.bond));
         state.pet.bond = static_cast<uint8_t>(
             state.pet.bond + result.love_delta);
-        result.message = "I FEEL SO LOVED!";
+        result.message = "IK VOEL ME ZO GELIEFD!";
         return result;
     }
     case DesktopPetAction::ReduceEnergy: {
@@ -444,19 +444,19 @@ DesktopPetActionResult desktop_pet_state_apply(DesktopPetState &state,
         state.pet.needs.energy = static_cast<uint8_t>(
             state.pet.needs.energy - reduction);
         if (state.pet.needs.energy == 0U) {
-            result.message = "TAP ME TO TUCK ME IN.";
+            result.message = "TIK OP MIJ OM ME IN TE STOPPEN.";
         } else if (state.pet.needs.energy <
                    kDesktopPetLowEnergyThreshold) {
-            result.message = "I'M LOW ON ENERGY. MAY I REST?";
+            result.message = "IK BEN MOE. MAG IK RUSTEN?";
         } else {
-            result.message = "I'M GETTING SLEEPY...";
+            result.message = "IK WORD SLAPERIG...";
         }
         return result;
     }
     case DesktopPetAction::Reset:
         state = {};
         return {true, false, 0U, 0U, DesktopPetPose::Idle,
-                "LET'S SPEND TODAY TOGETHER."};
+                "LAAT ONS SAMEN DE DAG DOEN."};
     case DesktopPetAction::OpenTest:
     case DesktopPetAction::OpenNameEditor:
     case DesktopPetAction::OpenTutorial:
@@ -573,36 +573,36 @@ const char *desktop_pet_state_stage_label(const DesktopPetState &state)
 {
     switch (state.pet.stage) {
     case PetLifeStage::Egg:
-        return "EGG";
+        return "EI";
     case PetLifeStage::Adult:
         switch (state.pet.branch) {
         case PetPersonalityBranch::Foodie:
-            return "FOODIE ADULT";
+            return "SNOEPER VOLW.";
         case PetPersonalityBranch::Affectionate:
-            return "HEART ADULT";
+            return "HART VOLW.";
         case PetPersonalityBranch::Active:
-            return "ACTIVE ADULT";
+            return "ACTIEF VOLW.";
         case PetPersonalityBranch::Undecided:
         default:
-            return "ADULT";
+            return "VOLWASSEN";
         }
     case PetLifeStage::Youth:
         switch (state.pet.branch) {
         case PetPersonalityBranch::Foodie:
-            return "FOODIE YOUTH";
+            return "SNOEPER JONG";
         case PetPersonalityBranch::Affectionate:
-            return "HEART YOUTH";
+            return "HART JONG";
         case PetPersonalityBranch::Active:
-            return "ACTIVE YOUTH";
+            return "ACTIEF JONG";
         case PetPersonalityBranch::Undecided:
         default:
-            return "YOUTH";
+            return "JONG";
         }
     case PetLifeStage::Child:
-        return "CHILD";
+        return "KIND";
     case PetLifeStage::Hatchling:
     default:
-        return "HATCHLING";
+        return "BABY";
     }
 }
 
@@ -610,25 +610,25 @@ const char *desktop_pet_state_mood_label(const DesktopPetState &state)
 {
     switch (pet_core_mood(state.pet)) {
     case PetMood::Ecstatic:
-        return "ECSTATIC";
+        return "DOLBLIJ";
     case PetMood::Happy:
-        return "HAPPY";
+        return "BLIJ";
     case PetMood::Content:
-        return "CONTENT";
+        return "TEVREDEN";
     case PetMood::Neutral:
-        return "NEUTRAL";
+        return "NEUTRAAL";
     case PetMood::Sad:
-        return "SAD";
+        return "VERDRIETIG";
     case PetMood::Upset:
-        return "UPSET";
+        return "BOOS";
     case PetMood::Miserable:
-        return "MISERABLE";
+        return "ELLENDIG";
     case PetMood::Hungry:
-        return "HUNGRY";
+        return "HONGERIG";
     case PetMood::Tired:
-        return "TIRED";
+        return "MOE";
     }
-    return "NEUTRAL";
+    return "NEUTRAAL";
 }
 
 const char *desktop_pet_action_name(DesktopPetAction action)

@@ -133,12 +133,12 @@ int main()
     write_preview(buffer, "/tmp/book_message_result_alt.ppm");
 
     book_of_answers_page_render_crystal_result(
-        canvas, "YES", BookOfAnswersAnimationFrame::Primary);
+        canvas, "JA", BookOfAnswersAnimationFrame::Primary);
     assert(black_pixel_count(buffer) > 10000U);
     assert(canvas.pixel_at(30, 30) == GrayLevel::White);
     write_preview(buffer, "/tmp/book_crystal_result.ppm");
     book_of_answers_page_render_crystal_result(
-        canvas, "NO", BookOfAnswersAnimationFrame::Secondary);
+        canvas, "NEE", BookOfAnswersAnimationFrame::Secondary);
     write_preview(buffer, "/tmp/book_crystal_result_alt.ppm");
     return 0;
 }

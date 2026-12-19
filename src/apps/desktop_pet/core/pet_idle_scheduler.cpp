@@ -53,57 +53,57 @@ const char *pet_idle_message(PetIdleAction action,
     if (stage == PetLifeStage::Adult) {
         switch (action) {
         case PetIdleAction::Blink:
-            return "I'VE GROWN, BUT I'M STILL ME.";
+            return "IK BEN GROOT, MAAR NOG IK.";
         case PetIdleAction::EarTwitch:
-            return "THESE EARS KNOW YOUR FOOTSTEPS.";
+            return "MIJN OREN KENNEN JOUW VOETSTAPPEN.";
         case PetIdleAction::LookAround:
-            return "OUR HOME HOLDS MANY MEMORIES.";
+            return "ONS HUIS HEEFT VEEL HERINNERINGEN.";
         case PetIdleAction::Stretch:
-            return "ALL GROWN AND READY FOR TODAY!";
+            return "GROOT EN KLAAR VOOR VANDAAG!";
         case PetIdleAction::Hungry:
-            return "GROWN RABBITS NEED SNACKS TOO.";
+            return "OOK GROTE KONIJNEN WILLEN SNOEPEN.";
         case PetIdleAction::Tired:
-            return "A QUIET REST BESIDE YOU SOUNDS NICE.";
+            return "RUSTIG NAAST JOU RUSTEN IS FIJN.";
         case PetIdleAction::None:
         default:
-            return "WE GREW UP TOGETHER.";
+            return "WE GROEIDEN SAMEN OP.";
         }
     }
     if (stage == PetLifeStage::Child) {
         switch (action) {
         case PetIdleAction::Blink:
-            return "STILL QUICK ON MY FEET.";
+            return "NOG STEEDS SNEL OP MIJN POTEN.";
         case PetIdleAction::EarTwitch:
-            return "MY EARS ARE GETTING LONGER!";
+            return "MIJN OREN WORDEN LANGER!";
         case PetIdleAction::LookAround:
-            return "I CAN SEE MUCH FARTHER NOW.";
+            return "IK ZIE NU VEEL VERDER.";
         case PetIdleAction::Stretch:
-            return "LOOK HOW TALL I AM!";
+            return "KIJK HOE GROOT IK BEN!";
         case PetIdleAction::Hungry:
-            return "A GROWING BUN NEEDS SNACKS.";
+            return "EEN GROEIEND KONIJN WIL SNOEP.";
         case PetIdleAction::Tired:
-            return "BIG ADVENTURES NEED NAPS.";
+            return "GROTE AVONTUREN VRAGEN SLAAPJES.";
         case PetIdleAction::None:
         default:
-            return "I'M READY FOR AN ADVENTURE.";
+            return "IK BEN KLAAR VOOR AVONTUUR.";
         }
     }
     switch (action) {
     case PetIdleAction::Blink:
-        return "JUST A HAPPY LITTLE BLINK.";
+        return "EEN VROLIJK KNIPOOGJE.";
     case PetIdleAction::EarTwitch:
-        return "DID YOU HEAR THAT?";
+        return "HOORDE JE DAT?";
     case PetIdleAction::LookAround:
-        return "WHAT'S OVER THERE?";
+        return "WAT IS DAAR?";
     case PetIdleAction::Stretch:
-        return "BIG STRETCH!";
+        return "LEKKER REKKEN!";
     case PetIdleAction::Hungry:
-        return "MY TUMMY IS RUMBLING.";
+        return "MIJN BUIKJE RUMOERT.";
     case PetIdleAction::Tired:
-        return "RESTING MY EYES A MOMENT.";
+        return "EVEN MIJN OOGJES RUSTEN.";
     case PetIdleAction::None:
     default:
-        return "LET'S SPEND TODAY TOGETHER.";
+        return "LAAT ONS SAMEN DE DAG DOEN.";
     }
 }
 
